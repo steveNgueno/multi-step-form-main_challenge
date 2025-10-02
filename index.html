@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <title>Frontend Mentor | Multi-step form</title>
+
+  
+</head>
+<body class="flex justify-center h-full bg-blue-50 text-[16px]">
+
+  <main class="relative w-[775px] m-auto bg-white p-4 rounded-2xl flex gap-[5rem] items-center">
+    <div class="Sidebar">
+      <img src="./assets/images/bg-sidebar-desktop.svg" alt="" class="w-[230px] min-w-[230px]">
+      <nav class="absolute top-[3rem] left-[3rem] flex flex-col gap-[1rem] text-white ">
+        <div>
+          <span class="change">1</span>
+          <p><span>Step 1</span><span>Your info</span></p>
+        </div>
+        <div>
+          <span>2</span>
+          <p><span>Step 2</span><span>Select plan</span></p>
+        </div>
+        <div>
+          <span>3</span>
+          <p><span> Step 3</span><span>Add-ons</span></p>
+        </div>
+        <div>
+          <span>4</span>
+          <p><span>Step 4</span><span>Summary</span></p>
+        </div> 
+      </nav>
+    </div>
+    
+    <section class="step1 flex flex-col mr-[3rem] ">
+      <h1 class="text-blue-950 font-bold text-[2rem]">Personal info</h1>
+      <p class="text-gray-400 text-[14px] mb-6">Please provide your name, email address, and phone number.</p>
+      <label for="name">Name</label>
+      <input type="text" placeholder="e.g. Stephen King" id="name">
+      <label for="email">Email Address</label>
+      <input type="text" placeholder="e.g. stephenking@lorem.com" id="email">
+      <label for="phone">Phone Number</label>
+      <input type="text" placeholder="e.g. +1 234 567 890" id="phone" required>
+      <button type="submit" class="button mt-[3rem]">Next Step</button>
+    </section>
+<!-- -------------------------------------------------------- -->
+    <section class="step2 mr-[4rem] hidden">
+      <h1 class="text-blue-950 font-bold text-[2rem]">Select your plan</h1>
+      <p class="text-gray-400 text-[14px] mb-6">You have the option of monthly or yearly billing.</p>
+      <div class="options flex gap-[1rem] mb-[1.5rem]">
+        <div class="option">
+          <img src="./assets/images/icon-arcade.svg" alt="" >
+          <p><span>Arcade</span><span class="optionPrice">$9/mo</span></p>
+          <p class="add !hidden">2 months free</p>
+        </div>
+        <div class="option">
+          <img src="./assets/images/icon-advanced.svg" alt="">
+          <p><span>Advanced</span><span class="optionPrice">$12/mo</span></p>
+          <p class="add !hidden">2 months free</p>
+        </div>
+        <div class="option">
+          <img src="./assets/images/icon-pro.svg" alt="">
+          <p><span>Pro</span><span class="optionPrice">$15/mo</span></p>
+          <p class="add !hidden">2 months free</p>
+        </div>
+      </div>
+     
+  
+      <div class="flex justify-center gap-[1.3rem] items-center bg-blue-50 py-3 rounded-[6px]">
+        <p class="month text-[13px] font-semibold text-blue-950">Monthly</p>
+        <label class="switch relative inline-block w-[40px] h-[20px]">
+          <input type="checkbox" class="opacity-0 w-0 h-0">
+          <span class="slider absolute cursor-pointer top-0 left-0 right-0 bottom-0 bg-blue-950 duration-[0.4s] rounded-[34px] before:absolute before:content-[''] before:h-[14px] before:w-[14px] before:left-[3px] before:bottom-[3px] before:bg-white before:duration-[0.4s] before:rounded-[50%]"></span>
+        </label>
+        <p class="year text-[13px] font-semibold text-gray-400">Yearly</p>
+      </div>
+      <div class="flex justify-between items-center mt-[6rem]">
+        <button class="btn text-gray-400 text-[14px] font-semibold">Go Back</button>
+        <button class="button">Next Step</button>
+      </div>
+    </section>
+<!-- ---------------------------------------------------------- -->
+    <section class="step3 mr-[4rem] hidden">
+      <h1 class="text-blue-950 font-bold text-[2rem]">Pick add-ons</h1>
+      <p class="text-gray-400 text-[14px] mb-6">Add-ons help enhance your gaming experience.</p>
+      <div class="choice flex flex-col gap-[1rem]">
+        <div>
+          <div>
+            <input type="checkbox" id ="online">
+            <label for="online"><span class="text-blue-950 text-[14px] font-semibold">Online service</span><span class="text-gray-400 text-[12px]">Access to multiplayer games</span></label>
+          </div>
+          <span class="add_ons_Price text-[12px] text-purple-400"></span>
+        </div>
+        <div>
+          <div>
+            <input type="checkbox" id ="larger">
+            <label for="larger"><span class="text-blue-950 text-[14px] font-semibold">Larger storage</span><span class="text-gray-400 text-[12px]">Extra 1TB of cloud save</span></label>
+          </div>
+          <span class="add_ons_Price text-[12px] text-purple-400"></span>
+        </div>
+        <div>
+          <div>
+            <input type="checkbox" id ="customizable">
+            <label for="customizable"><span class="text-blue-950 text-[14px] font-semibold">Customizable Profile</span><span class="text-gray-400 text-[12px]">Custom theme on your profile</span></label>
+          </div>
+          <span class="add_ons_Price text-[12px] text-purple-400"></span>
+        </div>
+      </div>
+      <div class="flex justify-between items-center mt-[6rem]">
+        <button class="btn text-gray-400 text-[14px] font-semibold">Go Back</button>
+        <button class="button">Next Step</button>
+      </div>
+    </section>
+  <!-- ---------------------------------------------------------- -->
+
+    <section class="step4 hidden">
+      <h1 class="text-blue-950 font-bold text-[2rem]">Finishing up</h1>
+      <p class="text-gray-400 text-[14px] mb-7">Double-check everything looks OK before confirming.</p>
+      <div class="bg-blue-50 p-3 text-[12px] text-gray-400 rounded-[2px]">
+        <div class="flex justify-between items-center mb-[1rem]"><p class="flex flex-col"><span class="plan text-blue-950 font-semibold"></span><span class="text-gray-400 underline hover:text-[#928CFF] cursor-pointer">change</span></p><span class="price text-blue-950 font-semibold"></span></div>
+        <hr class="mb-[1rem]">
+        <div class="add-ons flex justify-between mb-2 hidden"><span>online service</span><p><span class="finishPrice text-blue-950"></span></p></div>
+        <div class="add-ons flex justify-between mb-2 hidden"><span>Larger storage</span><span class="finishPrice text-blue-950"></span></div>
+        <div class="add-ons flex justify-between hidden"><span>Customizable Profile</span><span class="finishPrice text-blue-950"></span></div>
+      </div>
+      <div class="flex justify-between mt-4"><span class="text-gray-400 text-[12px]">Total(per month)</span><span class="total text-[#483EFF] text-[13px] font-semibold"></span></div>
+      <div class="flex justify-between items-center mt-[8rem]">
+        <button class="btn text-gray-400 text-[14px] font-semibold">Go Back</button>
+        <button class="button bg-[#483EFF] hover:bg-[#928CFF]">Confirm</button>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------- -->
+    <section class="step5 flex flex-col items-center gap-[1rem] hidden">
+      <figure class=""><img src="./assets/images/icon-thank-you.svg" alt="" class="w-[70px]"></figure>
+      <h1 class="text-blue-950 font-bold text-[1.5rem]">Thank you!</h1>
+      <p class="text-gray-400 text-[12px] text-center max-w-[335px]">Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need support, please feel free to email us at support@loremgaming.com.</p>
+    </section>
+    
+  </main>
+
+</body>
+</html>
